@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Arslan Asim - Senior Mobile Software Engineer</title>
+    <style>
+        /* CSS Custom Properties - Exact Canva Colors */
+        :root {
+            --sidebar-color: #8B9A7A;
+            --main-bg-color: #FAF8F4;
+            --text-light: #FFFFFF;
+            --text-dark: #2C2C2C;
+            --text-medium: #6B6B6B;
+            --accent-color: #8B9A7A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            background-color: #ffffff;
+            color: var(--text-dark);
+        }
+
+        .resume-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background-color: var(--main-bg-color);
+            display: flex;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+        }
+
+        .page-2 {
+            margin-top: 0;
+            page-break-before: always;
+        }
+
+        /* Left Sidebar - Exact Canva Proportions */
+        .sidebar {
+            width: 40%;
+            background-color: var(--sidebar-color);
+            color: var(--text-light);
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 240px;
+            object-fit: cover;
+            margin-bottom: 2.5rem;
+            border: 8px solid #FFFFFF;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            margin-top: 3rem;
+            color: var(--text-light);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .profile-text {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .skills-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            position: relative;
+            padding-left: 1.2rem;
+            font-weight: 300;
+        }
+
+        .skills-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .awards-list {
+            list-style: none;
+        }
+
+        .awards-list li {
+            margin-bottom: 1.2rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .award-title {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Main Content - Exact Canva Proportions */
+        .main-content {
+            width: 60%;
+            background-color: var(--main-bg-color);
+            padding: 3rem 2.5rem;
+            position: relative;
+        }
+
+        .header {
+            margin-bottom: 3rem;
+        }
+
+        .name {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .job-title {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+
+        .main-section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            margin-top: 3rem;
+        }
+
+        .main-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .job {
+            margin-bottom: 2.5rem;
+        }
+
+        .job-header {
+            margin-bottom: 0.8rem;
+        }
+
+        .job-position {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .job-company {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            margin-bottom: 0.2rem;
+            font-style: italic;
+        }
+
+        .job-duration {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .job-description {
+            margin-top: 0.8rem;
+        }
+
+        .job-description ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .job-description li {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 1.2rem;
+            font-weight: 300;
+        }
+
+        .job-description li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .education {
+            margin-bottom: 2rem;
+        }
+
+        .education-institution {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .education-degree {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            margin-bottom: 0.2rem;
+            font-style: italic;
+        }
+
+        .education-duration {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .education-description {
+            margin-top: 0.8rem;
+        }
+
+        .education-description ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .education-description li {
+            font-size: 0.8rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 1.2rem;
+            font-weight: 300;
+        }
+
+        .education-description li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .contact-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(139, 154, 122, 0.3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-medium);
+            flex: 1;
+            justify-content: center;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            opacity: 0.7;
+            fill: var(--text-medium);
+        }
+
+        /* Print Styles - Exact A4 Optimization */
+        @media print {
+            body {
+                font-size: 11pt;
+                line-height: 1.4;
+            }
+
+            .resume-container {
+                max-width: none;
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+
+            .page-2 {
+                page-break-before: always;
+                margin-top: 0;
+            }
+
+            .sidebar {
+                width: 40%;
+            }
+
+            .main-content {
+                width: 60%;
+            }
+
+            .profile-photo {
+                width: 180px;
+                height: 215px;
+            }
+
+            .name {
+                font-size: 32pt;
+            }
+
+            .section-title {
+                font-size: 9pt;
+            }
+
+            .main-section-title {
+                font-size: 9pt;
+            }
+
+            .contact-info {
+                position: relative;
+                bottom: auto;
+                margin-top: 2rem;
+                left: auto;
+                right: auto;
+                border-top: 1px solid rgba(139, 154, 122, 0.3);
+                padding: 1rem 0;
+            }
+
+            .contact-item {
+                font-size: 8pt;
+            }
+
+            .contact-icon {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="resume-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <img src="profile_image.jpeg" alt="Muhammad Arslan Asim" class="profile-photo">
+
+            <div class="section-title">Profile</div>
+            <div class="profile-text">
+                Senior Mobile Software Engineer with 12+ years of iOS development experience. Led cross-functional teams
+                architecting scalable solutions that increased user engagement by 40% and reduced technical debt by 60%.
+                Currently expanding into cross-platform development with Flutter and exploring AI-driven development.
+            </div>
+
+            <div class="section-title">Core Skills</div>
+            <ul class="skills-list">
+                <li>iOS Development & Swift</li>
+                <li>SwiftUI & UIKit</li>
+                <li>Mobile Architecture</li>
+                <li>Technical Leadership</li>
+                <li>Flutter Development</li>
+                <li>CI/CD & DevOps</li>
+                <li>Performance Optimization</li>
+                <li>API Integration</li>
+                <li>GraphQL & REST APIs</li>
+                <li>Firebase Integration</li>
+                <li>Test Automation</li>
+                <li>Mobile Security</li>
+            </ul>
+
+            <div class="section-title">Featured Apps</div>
+            <ul class="awards-list">
+                <li>
+                    <div class="award-title">SWOO - Live Stream</div>
+                    10M+ downloads, &lt;1% crash rate platform
+                </li>
+                <li>
+                    <div class="award-title">Vattenfall my highlights</div>
+                    500K+ users, 4.7+ App Store rating
+                </li>
+                <li>
+                    <div class="award-title">KSTA – Nachrichten</div>
+                    200K+ daily active users, SwiftUI
+                </li>
+                <li>
+                    <div class="award-title">babymarkt</div>
+                    1M+ users, scalable e-commerce platform
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="name">Muhammad Arslan Asim</h1>
+                <div class="job-title">Senior Mobile Software Engineer</div>
+            </div>
+
+            <div class="main-section-title">Work Experience</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Senior Software Engineer (iOS)</div>
+                    <div class="job-company">Appsfactory</div>
+                    <div class="job-duration">Mar 2020 – Present</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Led enterprise iOS development achieving 4.8+ App Store ratings and 99.9% crash-free
+                            sessions</li>
+                        <li>Architected scalable CI/CD pipelines reducing deployment time by 60%</li>
+                        <li>Adopted Flutter for cross-platform development, increasing user engagement by 30%</li>
+                        <li>Delivered multiple high-impact applications: Vattenfall my highlights, KSTA News, babymarkt
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Senior Software Engineer (iOS)</div>
+                    <div class="job-company">Insurance Authority</div>
+                    <div class="job-duration">Jan 2019 – Feb 2020 & Feb 2017 – Apr 2018</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Delivered four mission-critical iOS applications for UAE federal digital transformation
+                            impacting 1M+ users</li>
+                        <li>Led architectural design with secure government APIs ensuring compliance and data integrity
+                            standards</li>
+                        <li>Implemented agile methodologies accelerating project delivery timelines by 25%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Software Engineer (iOS)</div>
+                    <div class="job-company">Algorythma, Swoo</div>
+                    <div class="job-duration">April 2018 – Jan 2019</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Engineered core features for high-traffic live streaming app with 10M+ downloads achieving
+                            &lt;1% crash rate</li>
+                        <li>Implemented advanced video streaming and analytics modules increasing user retention by 20%
+                        </li>
+                        <li>Collaborated with cross-functional teams delivering new releases on aggressive timelines
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Software Engineer (iOS)</div>
+                    <div class="job-company">Nextbridge</div>
+                    <div class="job-duration">Mar 2014 – Feb 2017</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Led key modules for multiple client projects improving delivery speed by 35% with consistent
+                            quality</li>
+                        <li>Introduced code review and automated testing practices reducing post-release defects by 25%
+                        </li>
+                        <li>Mentored new team members fostering collaborative high-performance development environment
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-section-title">Educational History</div>
+
+            <div class="education">
+                <div class="education-institution">University of Engineering and Technology Taxila</div>
+                <div class="education-degree">Bachelor of Science in Software Engineering</div>
+                <div class="education-duration">Oct 2009 - May 2013</div>
+                <div class="education-description">
+                    <ul>
+                        <li>Graduated in top 10% of class with consistent academic excellence</li>
+                        <li>Pioneered mobile development: developed the batch's first iOS application</li>
+                        <li>Specialized in Software Engineering & Architecture, Web Security, Operating Systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6.54 5c.06.89.21 1.76.45 2.59l-1.2 1.2c-.41-1.2-.67-2.47-.76-3.79h1.51m9.86 12.02c.85.24 1.72.39 2.6.45v1.49c-1.32-.09-2.59-.35-3.8-.75l1.2-1.19M7.5 3H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1-1.24 0-2.45-.2-3.57-.57-.35-.12-.75-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.27-.27.36-.67.24-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1z" />
+                    </svg>
+                    <span>+49-xxx-xxx-xxxx</span>
+                </div>
+
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    <span>ma.asim93@gmail.com</span>
+                </div>
+
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08C6.03 6.34 7.57 5.06 9.4 4.44 8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56-1.83-.63-3.37-1.9-4.32-3.56M2.26 14C2.1 13.36 2 12.69 2 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 2C6.47 2 2 6.5 2 12A10 10 0 0 0 12 22a10 10 0 0 0 10-10A10 10 0 0 0 12 2z" />
+                    </svg>
+                    <span>arslanasim.dev</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="resume-container page-2">
+        <!-- Left Sidebar Page 2 -->
+        <div class="sidebar">
+            <div class="section-title">Technology Stack</div>
+            <ul class="skills-list">
+                <li>Xcode & Instruments</li>
+                <li>Objective-C Legacy</li>
+                <li>Android Development</li>
+                <li>Cocoapods & SPM</li>
+                <li>Firebase & Analytics</li>
+                <li>Push Notifications</li>
+                <li>TestFlight & App Store</li>
+                <li>Git & Version Control</li>
+                <li>Fastlane Automation</li>
+                <li>Azure DevOps</li>
+                <li>Jenkins CI/CD</li>
+                <li>Realm Database</li>
+            </ul>
+
+            <div class="section-title">Languages</div>
+            <ul class="skills-list">
+                <li>English (C1 Advanced)</li>
+                <li>Deutsch (A2 Elementary)</li>
+            </ul>
+
+            <div class="section-title">Professional Links</div>
+            <ul class="awards-list">
+                <li>
+                    <div class="award-title">GitHub</div>
+                    github.com/maasim94
+                </li>
+                <li>
+                    <div class="award-title">LinkedIn</div>
+                    linkedin.com/in/arslanasim
+                </li>
+                <li>
+                    <div class="award-title">Stack Overflow</div>
+                    Recognized contributor
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content Page 2 -->
+        <div class="main-content">
+            <div class="main-section-title">Additional Experience</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Junior Software Engineer (iOS)</div>
+                    <div class="job-company">S3 Technology</div>
+                    <div class="job-duration">May 2013 – March 2014</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Launched professional iOS development career rapidly mastering mobile technologies</li>
+                        <li>Developed and maintained iOS applications for local clients delivering projects on time</li>
+                        <li>Built strong client relationships through effective communication and technical delivery
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-section-title">Featured Projects</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Vattenfall ENPURE</div>
+                    <div class="job-company">First mobile app for combined green electricity and gas contracts in
+                        Germany</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Streamlined contract management and meter readings for 100K+ users</li>
+                        <li>Promoted sustainability through innovative features and user education modules</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">myFoodDoctor</div>
+                    <div class="job-company">Personalized nutrition app with advanced recommendation engine</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Spearheaded development with advanced data analysis and recommendation engine</li>
+                        <li>Achieved 4.8+ App Store rating and high user retention with tiered subscriptions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">Bhams Own SmartCard</div>
+                    <div class="job-company">Secure payment and loyalty app for Birmingham businesses</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed secure payment system with double encryption for financial data</li>
+                        <li>Designed intuitive UI for location-based deals increasing merchant engagement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-position">NAPA AutoCare</div>
+                    <div class="job-company">Automotive service management application</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed in Objective-C enabling appointment management and repair estimates</li>
+                        <li>Integrated push notifications and secure data storage for real-time communication</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-section-title">Professional Philosophy</div>
+            <div class="job-description">
+                <ul>
+                    <li>Passionate about creating scalable, user-centric mobile solutions that drive business value</li>
+                    <li>Committed to continuous learning and staying current with emerging technologies</li>
+                    <li>Strong advocate for code quality, testing, and collaborative development practices</li>
+                    <li>Experienced in leading cross-functional teams and mentoring junior developers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

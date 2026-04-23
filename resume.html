@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Arslan Asim - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #4a4a4a;
+            background: white;
+        }
+
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in;
+            min-height: 11in;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #8b9e87;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #8b9e87;
+        }
+
+        .name {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 14pt;
+            color: #8b9e87;
+            font-weight: 400;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 9pt;
+            color: #555;
+        }
+
+        .contact-info a {
+            color: #8b9e87;
+            text-decoration: none;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #8b9e87;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary {
+            grid-column: 1 / -1;
+            text-align: justify;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            background: #f8f9f8;
+            padding: 15px;
+            border-left: 3px solid #8b9e87;
+        }
+
+        .experience-item,
+        .education-item,
+        .project-item {
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 10pt;
+            color: #4a4a4a;
+        }
+
+        .company {
+            font-weight: 600;
+            color: #8b9e87;
+        }
+
+        .date-location {
+            font-size: 8.5pt;
+            color: #8b9e87;
+            font-style: italic;
+        }
+
+        .description {
+            margin-top: 4px;
+            font-size: 9pt;
+        }
+
+        .description ul {
+            margin-left: 15px;
+            margin-top: 3px;
+        }
+
+        .description li {
+            margin-bottom: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .skill-category {
+            margin-bottom: 10px;
+        }
+
+        .skill-category h4 {
+            font-size: 9pt;
+            font-weight: bold;
+            color: #4a4a4a;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .skill-item {
+            background: #f0f2f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 8pt;
+            color: #4a4a4a;
+            border: 1px solid #e0e2e0;
+        }
+
+        .proficiency-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .proficiency-table th,
+        .proficiency-table td {
+            padding: 6px 8px;
+            font-size: 8.5pt;
+            border-bottom: 1px solid #f0f2f0;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .proficiency-table th {
+            background: #f8f9f8;
+            font-weight: bold;
+            color: #4a4a4a;
+            border-bottom: 2px solid #8b9e87;
+        }
+
+        .proficiency-table th:last-child,
+        .proficiency-table td:last-child {
+            text-align: center;
+        }
+
+        /* Languages section specific alignment */
+        .languages-table th:last-child,
+        .languages-table td:last-child {
+            text-align: center;
+        }
+
+        .proficiency-bar {
+            width: 60px;
+            height: 8px;
+            background: #f0f2f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .proficiency-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b9e87, #6b7d67);
+        }
+
+        .language-badge {
+            background: linear-gradient(135deg, #8b9e87, #6b7d67);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 7.5pt;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+            min-width: 80px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-name {
+            font-weight: bold;
+            color: #4a4a4a;
+            font-size: 9.5pt;
+        }
+
+        .project-link {
+            font-size: 8pt;
+            color: #8b9e87;
+        }
+
+        .project-link a {
+            color: #8b9e87;
+            text-decoration: none;
+        }
+
+        .project-link a:hover {
+            color: #6b7d67;
+            text-decoration: underline;
+        }
+
+        .expertise-section {
+            background: #f8f9f8;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #8b9e87;
+        }
+
+        .expertise-content {
+            font-size: 8.5pt;
+            line-height: 1.3;
+            color: #4a4a4a;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        @media print {
+            .container {
+                padding: 0.3in;
+            }
+
+            .main-content {
+                gap: 20px;
+            }
+
+            .section {
+                margin-bottom: 15px;
+            }
+
+            @page {
+                margin: 0.5in 0.3in;
+                size: A4;
+            }
+
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="profile_image.jpeg" alt="Muhammad Arslan Asim" class="profile-img">
+            <div class="name">Muhammad Arslan Asim</div>
+            <div class="title">Senior Mobile Software Engineer</div>
+            <div class="contact-info">
+                <span>📧 ma.asim93@gmail.com</span>
+                <span>💼 <a href="https://www.linkedin.com/in/arslanasim">LinkedIn</a></span>
+                <span>🐱 <a href="https://github.com/maasim94">GitHub</a></span>
+                <span>💻 <a href="https://goo.gl/qh5Yqw">Stack Overflow</a></span>
+                <span>🌐 <a href="https://arslanasim.dev/">Website</a></span>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="section summary">
+            <div class="section-title">Professional Summary</div>
+            Senior Mobile Software Engineer with 12+ years of iOS development experience. Led cross-functional teams
+            architecting scalable solutions that increased user engagement by 40% and reduced technical debt by 60%.
+            Spearheaded Swift and SwiftUI adoption while mentoring developers. Currently expanding into cross-platform
+            development with Flutter, building hybrid solutions. Exploring AI-driven development and agentic coding to
+            embrace emerging technologies. Seeking strategic leadership opportunities to drive technical innovation.
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Professional Experience -->
+                <div class="section">
+                    <div class="section-title">Professional Experience</div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Senior Software Engineer (iOS)</div>
+                        <div class="company">Appsfactory</div>
+                        <div class="date-location">Mar 2020 – Present | Hamburg, Germany</div>
+                        <div class="description">
+                            Leading enterprise iOS development and cross-platform initiatives while driving technical
+                            excellence and team mentorship.
+                            <ul>
+                                <li>Delivered multiple enterprise iOS applications achieving 4.8+ App Store ratings and
+                                    99.9% crash-free sessions</li>
+                                <li>Architected scalable CI/CD pipelines reducing deployment time by 60% with automated
+                                    testing frameworks</li>
+                                <li>Learned and adopted Flutter for cross-platform development, successfully delivering
+                                    hybrid solutions that increased user engagement by 30%</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Senior Software Engineer (iOS)</div>
+                        <div class="company">Insurance Authority</div>
+                        <div class="date-location">Jan 2019 – Feb 2020 & Feb 2017 – Apr 2018 | Abu Dhabi, UAE</div>
+                        <div class="description">
+                            Spearheaded digital transformation initiatives for UAE federal government developing
+                            mission-critical applications serving 1M+ citizens.
+                            <ul>
+                                <li>Delivered four mission-critical iOS applications for UAE federal digital
+                                    transformation impacting 1M+ users</li>
+                                <li>Led architectural design with secure government APIs ensuring compliance and data
+                                    integrity standards</li>
+                                <li>Implemented agile methodologies and cross-functional collaboration accelerating
+                                    project delivery timelines by 25%</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Software Engineer (iOS)</div>
+                        <div class="company">Algorythma, Swoo</div>
+                        <div class="date-location">April 2018 – Jan 2019 | Abu Dhabi, UAE</div>
+                        <div class="description">
+                            Developed core features for Swoo live streaming platform serving millions of users with
+                            advanced capabilities.
+                            <ul>
+                                <li>Engineered core features for high-traffic live streaming app with 10M+ downloads
+                                    achieving <1% crash rate</li>
+                                <li>Implemented advanced video streaming and analytics modules increasing user retention
+                                    by 20%</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Software Engineer (iOS)</div>
+                        <div class="company">Nextbridge</div>
+                        <div class="date-location">Mar 2014 – Feb 2017 | Lahore, Pakistan</div>
+                        <div class="description">
+                            Advanced from junior to mid-level engineer while establishing development best practices and
+                            leading projects.
+                            <ul>
+                                <li>Led key modules for multiple client projects improving delivery speed by 35% with
+                                    consistent quality</li>
+                                <li>Introduced code review and automated testing practices reducing post-release defects
+                                    by 25%</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Junior Software Engineer (iOS)</div>
+                        <div class="company">S3 Technology</div>
+                        <div class="date-location">May 2013 – March 2014 | Islamabad, Pakistan</div>
+                        <div class="description">
+                            Launched professional iOS development career rapidly mastering mobile technologies while
+                            delivering client projects successfully.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    <div class="education-item">
+                        <div class="job-title">Bachelor of Science in Software Engineering</div>
+                        <div class="company">University of Engineering and Technology Taxila, Pakistan</div>
+                        <div class="date-location">October 2009 - May 2013</div>
+                        <div class="description">
+                            Graduated in the top 10% of class, demonstrating consistent academic excellence. Pioneered
+                            mobile development within the department by developing the batch's first and only iOS
+                            application.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Technical Skills -->
+                <div class="section">
+                    <div class="section-title">Technical Skills</div>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>Core Technologies</h4>
+                            <div class="skill-list">
+                                <span class="skill-item">iOS Development</span>
+                                <span class="skill-item">Swift</span>
+                                <span class="skill-item">SwiftUI</span>
+                                <span class="skill-item">Objective-C</span>
+                                <span class="skill-item">UIKit</span>
+                                <span class="skill-item">Flutter</span>
+                                <span class="skill-item">GraphQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Development Tools</h4>
+                            <div class="skill-list">
+                                <span class="skill-item">Xcode</span>
+                                <span class="skill-item">Firebase</span>
+                                <span class="skill-item">TestFlight</span>
+                                <span class="skill-item">Instruments</span>
+                                <span class="skill-item">Cocoapods</span>
+                                <span class="skill-item">Fastlane</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>DevOps & Infrastructure</h4>
+                            <div class="skill-list">
+                                <span class="skill-item">Git</span>
+                                <span class="skill-item">CI/CD</span>
+                                <span class="skill-item">Azure DevOps</span>
+                                <span class="skill-item">Jenkins</span>
+                                <span class="skill-item">Unit Testing</span>
+                                <span class="skill-item">REST API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="section">
+                    <div class="section-title">Languages</div>
+                    <table class="proficiency-table languages-table">
+                        <thead>
+                            <tr>
+                                <th>Language</th>
+                                <th>Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>English</td>
+                                <td>
+                                    <div class="language-badge">C1 (Advanced)</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Deutsch</td>
+                                <td>
+                                    <div class="language-badge">B1 (Intermediate)</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Technology Proficiency -->
+                <div class="section" style="page-break-before: always;">
+                    <div class="section-title">Technology Proficiency</div>
+                    <table class="proficiency-table">
+                        <thead>
+                            <tr>
+                                <th>Technology Stack</th>
+                                <th>Proficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Swift & SwiftUI</td>
+                                <td>
+                                    <div class="proficiency-bar">
+                                        <div class="proficiency-fill" style="width: 95%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>iOS Platform Architecture</td>
+                                <td>
+                                    <div class="proficiency-bar">
+                                        <div class="proficiency-fill" style="width: 90%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Design Patterns & Architecture</td>
+                                <td>
+                                    <div class="proficiency-bar">
+                                        <div class="proficiency-fill" style="width: 85%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Technical Leadership</td>
+                                <td>
+                                    <div class="proficiency-bar">
+                                        <div class="proficiency-fill" style="width: 85%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Cloud Services Integration</td>
+                                <td>
+                                    <div class="proficiency-bar">
+                                        <div class="proficiency-fill" style="width: 80%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Areas of Expertise -->
+                <div class="section">
+                    <div class="section-title">Areas of Expertise</div>
+                    <div class="expertise-section">
+                        <div class="expertise-content">
+                            iOS Application Architecture • Performance Optimization • Technical Team Leadership • Mobile
+                            Security & Compliance • Cross-Platform Development Strategy • AI-Driven Development •
+                            Agentic Coding Exploration • UI/UX Implementation • API Integration & System Design
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Achievements -->
+                <div class="section">
+                    <div class="section-title">Key Achievements</div>
+                    <div class="description">
+                        <ul>
+                            <li>Architected and delivered enterprise-grade iOS applications, achieving 99.9% crash-free
+                                rates and 4.8+ App Store ratings</li>
+                            <li>Led development of high-performance native mobile applications using Swift/SwiftUI,
+                                reducing load times by 40%</li>
+                            <li>Implemented robust CI/CD pipelines and automated testing frameworks, increasing
+                                deployment efficiency by 60%</li>
+                            <li>Spearheaded adoption of modern iOS frameworks (Core ML, ARKit, SwiftUI), enabling
+                                next-generation features</li>
+                            <li>Explored Flutter development for cross-platform solutions, reducing codebase maintenance
+                                by 30%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page-break">
+            <div class="section-title" style="margin-bottom: 20px;">Featured Projects</div>
+
+            <div class="main-content">
+                <div class="left-column">
+                    <div class="project-item">
+                        <div class="project-name">SWOO - Live Stream</div>
+                        <div class="description">
+                            <ul>
+                                <li>Engineered and optimized a live video streaming platform with 10M+ downloads,
+                                    supporting millions of concurrent users with <1% crash rate</li>
+                                <li>Led the integration of advanced analytics and real-time engagement features,
+                                    increasing user retention by 20%</li>
+                                <li>Architected scalable backend and video delivery pipelines, ensuring seamless global
+                                    performance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">Vattenfall my highlights</div>
+                        <div class="project-link"><a href="https://apps.apple.com/de/app/id1401180718">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Developed a user-centric energy management app for Vattenfall, enabling 500K+ users
+                                    to manage accounts, contracts, and billing</li>
+                                <li>Implemented eco-friendly features and data-driven insights, promoting sustainable
+                                    energy consumption</li>
+                                <li>Achieved 4.7+ App Store rating through robust architecture and continuous user
+                                    feedback integration</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">KSTA – Nachrichten</div>
+                        <div class="project-link"><a href="https://apps.apple.com/de/app/id1579904278">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Co-led the development of a top-ranking news app using SwiftUI and Combine, serving
+                                    200K+ daily active users</li>
+                                <li>Implemented personalized content delivery, bookmarks, and push notifications,
+                                    boosting engagement by 35%</li>
+                                <li>Ensured high code quality and rapid feature delivery through agile practices and
+                                    automated testing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">babymarkt</div>
+                        <div class="project-link"><a href="https://apps.apple.com/de/app/id1519398703">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Contributed to the architecture and development of a scalable e-commerce app,
+                                    supporting 1M+ users and multi-app codebase</li>
+                                <li>Integrated secure payment systems and loyalty programs, increasing repeat purchases
+                                    by 25%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="project-item">
+                        <div class="project-name">Vattenfall ENPURE</div>
+                        <div class="project-link"><a href="https://apps.apple.com/de/app/id1133123529">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Key contributor to ENPURE, the first mobile app offering combined green electricity
+                                    and gas contracts in Germany</li>
+                                <li>Streamlined contract management, meter readings, and communication for 100K+ users
+                                </li>
+                                <li>Promoted sustainability through innovative features and user education modules</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">myFoodDoctor</div>
+                        <div class="project-link"><a href="https://apps.apple.com/de/app/id1493411240">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Spearheaded the development of a personalized nutrition app with advanced data
+                                    analysis and recommendation engine</li>
+                                <li>Enabled users to track intake and achieve health goals, resulting in 4.8+ App Store
+                                    rating and high user retention</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">Bhams Own SmartCard</div>
+                        <div class="project-link"><a href="https://apps.apple.com/us/app/id1474278140">View on App
+                                Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Developed a secure payment and loyalty app for Birmingham businesses, featuring
+                                    double encryption for user financial data</li>
+                                <li>Designed intuitive UI for location-based deals and discount redemption, increasing
+                                    merchant engagement</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-name">NAPA</div>
+                        <div class="project-link"><a href="https://apps.apple.com/us/app/napa-autocare/id980284954">View
+                                on App Store</a></div>
+                        <div class="description">
+                            <ul>
+                                <li>Developed the NAPA AutoCare Center app in Objective-C, enabling users to manage
+                                    appointments, vehicle info, and repair estimates</li>
+                                <li>Integrated push notifications and secure data storage for real-time communication
+                                    and privacy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
